@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #f8fafc;
+        color: #172033;
+    }
+
+
+    /* NAVBAR */
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 8%;
+        background: white;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+
+
+
+    .logo h1 {
+        font-size: 28px;
+        font-weight: bold;
+        color: #2563eb;
+        margin: 0;
+    }
+
+
+    .logo {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        gap: 10px;
+    }
+
+    .logo-icon {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 25px;
+        font-weight: 800;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .logo-text {
+        font-size: 27px;
+        font-weight: 800;
+        color: #172554;
+        letter-spacing: -1px;
+    }
+
+    .logo-text span {
+        color: #2563eb;
+    }
+
+    .logo a:hover .logo-icon {
+        transform: scale(1.08);
+        transition: 0.3s ease;
+    }
+
+    .logo span {
+        background: #ff6b35;
+        color: white;
+        padding: 9px;
+        border-radius: 10px;
+        font-weight: 800;
+    }
+
+    .logo h2 {
+        font-size: 21px;
+    }
+
+    .logo b {
+        color: #ff6b35;
+    }
+
+    nav {
+        display: flex;
+        gap: 30px;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+    }
+
+    nav a:hover {
+        color: #ff6b35;
+    }
+
+    .sell-btn {
+        background: #ff6b35;
+        color: white;
+        border: none;
+        padding: 12px 23px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+
+    /* HERO SECTION */
+
+    .hero {
+        min-height: 540px;
+        padding: 80px 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(120deg, #fff2eb, #fff);
+    }
+
+    .hero-content {
+        max-width: 550px;
+    }
+
+    .tagline {
+        color: #ff6b35;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    .hero h1 {
+        font-size: 62px;
+        line-height: 1.2;
+        margin: 20px 0;
+        color: #172033;
+    }
+
+    .hero h1 span {
+        color: #ff6b35;
+    }
+
+    .hero p {
+        color: #667085;
+        line-height: 1.8;
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .primary-btn {
+        background: #ff6b35;
+        color: white;
+        text-decoration: none;
+        padding: 14px 23px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+    .secondary-btn {
+        border: 1px solid #ff6b35;
+        background: transparent;
+        color: #ff6b35;
+        padding: 14px 23px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .hero-image {
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        background: #ffe1d3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    .hero-emoji {
+        font-size: 150px;
+    }
+
+    .floating-card,
+    .floating-price {
+        position: absolute;
+        background: white;
+        padding: 13px 18px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        font-weight: 600;
+    }
+
+    .floating-card {
+        top: 20px;
+        left: -50px;
+    }
+
+    .floating-price {
+        bottom: 25px;
+        right: -45px;
+        color: #ff6b35;
+    }
+
+
+    /* CATEGORIES */
+
+    .categories,
+    .products {
+        padding: 75px 9%;
+    }
+
+    .section-heading {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+    .section-heading p {
+        color: #777;
+        margin-top: 10px;
+    }
+
+    .category-container {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+    }
+
+    .category-card {
+        background: white;
+        text-align: center;
+        padding: 25px 10px;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+    }
+
+    .category-card:hover {
+        transform: translateY(-7px);
+        background: #fff0e9;
+    }
+
+    .category-card span {
+        font-size: 35px;
+    }
+
+    .category-card h3 {
+        margin-top: 12px;
+        font-size: 15px;
+    }
+
+
+    /* SEARCH */
+
+    .search-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    .search-container input,
+    .search-container select {
+        padding: 14px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .search-container input {
+        width: 55%;
+    }
+
+
+    /* PRODUCT CARDS */
+
+    .product-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 13px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        background: #eee;
+    }
+
+    .product-info {
+        padding: 17px;
+    }
+
+    .product-info h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .category-label {
+        font-size: 12px;
+        color: #ff6b35;
+        background: #fff0e9;
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
+
+    .price {
+        font-size: 23px;
+        font-weight: 700;
+        margin: 15px 0;
+    }
+
+    .buy-btn {
+        background: #172033;
+        color: white;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 7px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .buy-btn:hover {
+        background: #ff6b35;
+    }
+
+    .no-products {
+        text-align: center;
+        grid-column: 1/-1;
+        padding: 40px;
+    }
+
+
+    /* MODAL */
+
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 200;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .modal-content {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        width: 100%;
+        max-width: 450px;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+    }
+
+    .modal-content h2 {
+        margin-bottom: 8px;
+    }
+
+    .modal-content p {
+        color: #777;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .close {
+        position: absolute;
+        right: 20px;
+        top: 15px;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .modal-content label {
+        display: block;
+        margin: 12px 0 5px;
+        font-weight: 500;
+    }
+
+    .modal-content input,
+    .modal-content select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 7px;
+        font-family: inherit;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 13px;
+        background: #ff6b35;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        margin-top: 20px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+
+    /* FOOTER */
+
+    footer {
+        background: #172033;
+        color: white;
+        text-align: center;
+        padding: 45px 20px;
+    }
+
+    footer span {
+        color: #ff6b35;
+    }
+
+    footer p {
+        color: #b8c0ce;
+        margin-top: 12px;
+    }
+
+    .copyright {
+        font-size: 13px;
+        margin-top: 25px;
+    }
+
+
+    /* RESPONSIVE DESIGN */
+
+    @media(max-width: 900px) {
+
+        .category-container {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .product-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero-image {
+            width: 250px;
+            height: 250px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+        }
+
+    }
+
+    @media(max-width: 600px) {
+
+        header {
+            padding: 15px 5%;
+        }
+
+        .logo h2 {
+            font-size: 15px;
+        }
+
+        nav {
+            display: none;
+        }
+
+        .hero {
+            padding: 60px 7%;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+        }
+
+        .hero-image {
+            width: 220px;
+            height: 220px;
+        }
+
+        .hero-emoji {
+            font-size: 100px;
+        }
+
+        .categories,
+        .products {
+            padding: 55px 5%;
+        }
+
+        .category-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .product-container {
+            grid-template-columns: 1fr;
+        }
+
+        .search-container {
+            flex-direction: column;
+        }
+
+        .search-container input {
+            width: 100%;
+        }
+
+    }
+</style>
+
+<script>// DEFAULT PRODUCTS
+
+    let products = JSON.parse(localStorage.getItem("products")) || [
+
+        {
+            name: "Engineering Mathematics Book",
+            price: 250,
+            category: "Books",
+            image: "https://placehold.co/400x250?text=Mathematics+Book",
+            phone: "9999999999"
+        },
+
+        {
+            name: "Scientific Calculator",
+            price: 450,
+            category: "Electronics",
+            image: "https://placehold.co/400x250?text=Calculator",
+            phone: "9999999999"
+        },
+
+        {
+            name: "Hostel Study Lamp",
+            price: 180,
+            category: "Hostel",
+            image: "https://placehold.co/400x250?text=Study+Lamp",
+            phone: "9999999999"
+        },
+
+        {
+            name: "College Bicycle",
+            price: 1800,
+            category: "Cycles",
+            image: "https://placehold.co/400x250?text=Bicycle",
+            phone: "9999999999"
+        },
+
+        {
+            name: "Drawing Instruments",
+            price: 150,
+            category: "Stationery",
+            image: "https://placehold.co/400x250?text=Drawing+Kit",
+            phone: "9999999999"
+        },
+
+        {
+            name: "Laptop Stand",
+            price: 300,
+            category: "Electronics",
+            image: "https://placehold.co/400x250?text=Laptop+Stand",
+            phone: "9999999999"
+        }
+
+    ];
+
+
+    // DISPLAY PRODUCTS
+
+    function displayProducts() {
+
+        const container = document.getElementById("productContainer");
+
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase();
+
+        const category = document.getElementById("categoryFilter")
+            .value;
+
+        container.innerHTML = "";
+
+        const filteredProducts = products.filter(product => {
+
+            const matchesSearch = product.name.toLowerCase()
+                .includes(search);
+
+            const matchesCategory = category === "All" ||
+                product.category === category;
+
+            return matchesSearch && matchesCategory;
+
+        });
+
+
+        if (filteredProducts.length === 0) {
+
+            container.innerHTML =
+                `<h3 class="no-products">No products found!</h3>`;
+
+            return;
+
+        }
+
+
+        filteredProducts.forEach(product => {
+
+            const index = products.indexOf(product);
+
+            container.innerHTML += `
+
+            <div class="product-card">
+
+                <img src="${escapeHTML(product.image)}"
+                     alt="${escapeHTML(product.name)}"
+                     onerror="this.src='https://placehold.co/400x250?text=No+Image'">
+
+                <div class="product-info">
+
+                    <span class="category-label">
+                        ${escapeHTML(product.category)}
+                    </span>
+
+                    <h3>${escapeHTML(product.name)}</h3>
+
+                    <div class="price">
+                        ₹${Number(product.price).toLocaleString("en-IN")}
+                    </div>
+
+                    <button class="buy-btn"
+                        onclick="buyProduct(${index})">
+
+                        Contact Seller
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        });
+
+    }
+
+
+    // HTML ESCAPE
+
+    function escapeHTML(value) {
+
+        return String(value).replace(/[&<>"']/g, char => ({
+
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+
+        })[char]);
+
+    }
+
+
+    // OPEN SELL FORM
+
+    function openSellForm() {
+
+        document.getElementById("sellModal").style.display = "flex";
+
+    }
+
+
+    // CLOSE SELL FORM
+
+    function closeSellForm() {
+
+        document.getElementById("sellModal").style.display = "none";
+
+    }
+
+
+    // ADD NEW PRODUCT
+
+    document.getElementById("sellForm").addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const newProduct = {
+
+            name: document.getElementById("productName").value.trim(),
+
+            price: Number(document.getElementById("productPrice").value),
+
+            category: document.getElementById("productCategory").value,
+
+            image: document.getElementById("productImage").value.trim(),
+
+            phone: document.getElementById("sellerPhone").value.trim()
+
+        };
+
+
+        if (
+            !newProduct.name ||
+            !Number.isFinite(newProduct.price) ||
+            newProduct.price <= 0 ||
+            !/^[0-9]{10}$/.test(newProduct.phone)
+        ) {
+
+            alert("Please enter valid product details.");
+
+            return;
+
+        }
+
+
+        products.unshift(newProduct);
+
+        localStorage.setItem("products", JSON.stringify(products));
+
+        displayProducts();
+
+        document.getElementById("sellForm").reset();
+
+        closeSellForm();
+
+        alert("Your product has been listed successfully!");
+
+    });
+
+
+    // CONTACT SELLER
+
+    function buyProduct(index) {
+
+        const product = products[index];
+
+        const message = `Hello! I am interested in buying your ${product.name} listed on FrontBencher Bazaar. Is it available?`;
+
+        const whatsappURL =
+            `https://wa.me/91${product.phone}?text=${encodeURIComponent(message)}`;
+
+        window.open(whatsappURL, "_blank");
+
+    }
+
+
+    // CATEGORY FILTER
+
+    function filterCategory(category) {
+
+        document.getElementById("categoryFilter").value = category;
+
+        displayProducts();
+
+        document.getElementById("products").scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+    }
+
+
+    // INITIALIZE WEBSITE
+
+    displayProducts();</script>
+
+<body>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>FrontBencher Bazaar | College Marketplace</title>
+
+        <link rel="stylesheet" href="style.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet">
+    </head>
+
+    <body>
+
+        <!-- NAVBAR -->
+
+        <header>
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+
+                    <div class="logo-symbol">
+                        <svg viewBox="0 0 50 50" width="45" height="45">
+                            <path d="M5 10 H12 L18 34 H39 L45 17 H15" fill="none" stroke="#2563eb" stroke-width="4"
+                                stroke-linecap="round" stroke-linejoin="round" />
+
+                            <circle cx="22" cy="41" r="3" fill="#ff702e" />
+                            <circle cx="37" cy="41" r="3" fill="#ff702e" />
+                        </svg>
+                    </div>
+
+                    <h1>College<span>Carrt</span></h1>
+
+                </a>
+            </div>
+            <!-- 
+           <header>
+
+
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-icon">C</span>
+                        <span class="logo-text">College<span>Cart</span></span>
+                    </a>
+                </div>
+            </header> -->
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#products">Explore</a>
+            </nav>
+
+            <div class="nav-buttons">
+                <button class="sell-btn" onclick="openSellForm()">+ Sell Item</button>
+            </div>
+
+        </header>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="tagline">YOUR CAMPUS. YOUR MARKETPLACE.</span>
+
+                <h1>
+                    Buy Smart.<br>
+                    Sell Easy.<br>
+                    <span>Save More.</span>
+                </h1>
+
+                <p>
+                    Give your college essentials a second life.
+                    Buy and sell books, gadgets, cycles and
+                    everything a student needs.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#products" class="primary-btn">
+                        Explore Products →
+                    </a>
+
+                    <button class="secondary-btn" onclick="openSellForm()">
+                        Start Selling
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+
+
+
+                <div class="floating-card">
+
+                    🎓 Student Marketplace
+                </div>
+                <div> <a href="index.htmll" class="logo">
+                        <img src="College Cartt Marketplace Logo.png" alt="CollegeCartt" height="166">
+                    </a></div>
+                <div class="hero-emoji">
+                    🛍️
+                </div>
+
+                <div class="floating-price">
+                    Save up to 70%
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+
+        <section class="categories" id="categories">
+
+            <div class="section-heading">
+                <h2>Explore Categories</h2>
+                <p>Find everything you need for college life.</p>
+            </div>
+
+            <div class="category-container">
+
+                <div class="category-card" onclick="filterCategory('Books')">
+                    <span>📚</span>
+                    <h3>Books</h3>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Electronics')">
+                    <span>💻</span>
+                    <h3>Electronics</h3>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Hostel')">
+                    <span>🛏️</span>
+                    <h3>Hostel</h3>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Stationery')">
+                    <span>✏️</span>
+                    <h3>Stationery</h3>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Cycles')">
+                    <span>🚲</span>
+                    <h3>Cycles</h3>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Others')">
+                    <span>🎒</span>
+                    <h3>Others</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTS -->
+
+        <section class="products" id="products">
+
+            <div class="section-heading">
+                <h2>Recently Listed Items</h2>
+                <p>Discover affordable essentials from fellow students.</p>
+            </div>
+
+            <div class="search-container">
+
+                <input type="text" id="searchInput" placeholder="Search books, laptops, cycles..."
+                    oninput="displayProducts()">
+
+                <select id="categoryFilter" onchange="displayProducts()">
+
+                    <option value="All">All Categories</option>
+                    <option value="Books">Books</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Hostel">Hostel</option>
+                    <option value="Stationery">Stationery</option>
+                    <option value="Cycles">Cycles</option>
+                    <option value="Others">Others</option>
+
+                </select>
+
+            </div>
+
+            <div class="product-container" id="productContainer">
+
+                <!-- Products generated by JavaScript -->
+
+            </div>
+
+
+
+        </section>
+
+
+        <!-- SELL ITEM MODAL -->
+
+        <div class="modal" id="sellModal">
+
+            <div class="modal-content">
+
+                <span class="close" onclick="closeSellForm()">&times;</span>
+
+                <h2>Sell Your Item</h2>
+
+                <p>Give your unused essentials a new owner!</p>
+
+                <form id="sellForm">
+
+                    <label>Product Name</label>
+                    <input type="text" id="productName" placeholder="Enter product name" required>
+
+                    <label>Price (₹)</label>
+                    <input type="number" id="productPrice" placeholder="Enter price" min="1" required>
+
+                    <label>Category</label>
+
+                    <select id="productCategory" required>
+
+                        <option value="">Select Category</option>
+                        <option value="Books">Books</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Hostel">Hostel</option>
+                        <option value="Stationery">Stationery</option>
+                        <option value="Cycles">Cycles</option>
+                        <option value="Others">Others</option>
+
+                    </select>
+
+                    <form id="registerForm">
+                        <!-- 
+                        <input type="text" placeholder="Enter your name" required> -->
+
+                        <!-- <input type="email" placeholder="Enter your email" required> -->
+
+                        <!-- ADD COLLEGE SELECTION HERE -->
+
+                        <div class="college-selection">
+                            <label for="college">Select Your College</label>
+
+                            <select id="college" name="college" required>
+                                <option value="">Choose Your College</option>
+                                <option value="MBM University Jodhpur">MBM University, Jodhpur</option>
+                                <option value="JECRC University Jaipur">JECRC University, Jaipur</option>
+                                <option value="Poornima University Jaipur">Poornima University, Jaipur</option>
+                                <option value="IIT Jodhpur">IIT Jodhpur</option>
+                                <option value="MNIT Jaipur">MNIT Jaipur</option>
+                                <option value="NIT Hamirpur">NIT Hamirpur</option>
+                            </select>
+                        </div>
+
+                        <button type="submit">Register</button>
+
+                    </form>
+
+                    <label>Product Image URL</label>
+                    <label for="productImage">Upload Book Image:</label>
+                    <input type="file" id="productImage" accept="image/*" required>
+
+                    <label>Your Contact Number</label>
+                    <input type="tel" id="sellerPhone" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}"
+                        required>
+
+                    <button type="submit" class="submit-btn">
+                        Publish Listing
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <h2>College <span>carrt</span></h2>
+
+            <p>
+                Making college life affordable, one purchase at a time.
+            </p>
+            <br>
+
+
+            <p>Disclaimer
+
+                <br>
+
+                CollegeCarrt is an independent student marketplace created to facilitate the buying and selling of
+                second-hand college essentials.
+
+                CollegeCarrt is not affiliated with with any educational
+                institution.
+
+                All college and university names are used solely for identification purposes.
+            </p>
+
+            <p class="copyright">
+                © 2026 Collegecarrt. All Rights Reserved.
+            </p>
+
+        </footer>
+
+
+        <script src="script.js"></script>
+
+    </body>
+
+    </html>
+</body>
+
+</html>
